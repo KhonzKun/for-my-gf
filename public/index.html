@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy 2nd Month Anniversary</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="lock">
+<canvas id="fx"></canvas>
+<audio id="bgm" preload="metadata"></audio>
+
+<button id="music-toggle" type="button" aria-label="Buka pilihan musik" aria-expanded="false" aria-controls="music-drawer" hidden>
+  <span class="mt-thumb" id="mt-thumb" aria-hidden="true">♪</span>
+  <span class="mt-text">
+    <span class="mt-label" id="mt-title">Pilih Lagu</span>
+    <span class="mt-status" id="mt-status">Ketuk untuk pilih</span>
+  </span>
+  <span class="mt-eq" id="mt-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+
+<aside id="music-drawer" class="music-drawer" aria-label="Pilihan lagu favorit" hidden>
+  <div class="md-head">
+    <div>
+      <p class="md-eyebrow">playlist kesukaan kamu</p>
+      <h3 class="md-heading">Pilih Musik</h3>
+    </div>
+    <button type="button" id="md-close" class="md-close" aria-label="Tutup pilihan musik">✕</button>
+  </div>
+
+  <div class="md-now">
+    <div class="md-cover" id="md-cover" aria-hidden="true">♪</div>
+    <div class="md-meta">
+      <div class="md-title" id="md-title">Belum ada lagu</div>
+      <div class="md-artist" id="md-artist"></div>
+      <div class="md-progress">
+        <input type="range" id="md-seek" min="0" max="100" value="0" aria-label="Posisi lagu">
+        <div class="md-times"><span id="md-cur">0:00</span><span id="md-dur">0:00</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="md-controls">
+    <button type="button" id="md-prev" class="md-ctrl" aria-label="Lagu sebelumnya">⏮</button>
+    <button type="button" id="md-play" class="md-ctrl primary" aria-label="Putar lagu">▶ Putar</button>
+    <button type="button" id="md-next" class="md-ctrl" aria-label="Lagu berikutnya">⏭</button>
+  </div>
+
+  <ul class="md-list" id="md-list" role="list"></ul>
+</aside>
+
+<section id="gate" class="screen">
+  <div class="badge">✦ 2nd month anniversary ✦</div>
+  <div class="line"></div>
+  <p class="kicker">sebuah surat kecil untuk merayakan dua bulan kita</p>
+  <button class="ring" id="open" type="button">BUKA</button>
+</section>
+
+<section id="ask" class="screen hide">
+  <div class="badge">happy 2nd mensiversary</div>
+  <h1 class="q" id="q"></h1>
+  <div class="rule"></div>
+  <div class="btns">
+    <button class="b" id="yes" type="button">YA</button>
+    <button class="b" id="no" type="button">TIDAK</button>
+  </div>
+  <div id="tease" aria-live="polite"></div>
+</section>
+
+<main>
+  <section class="sec hero">
+    <div class="badge">✦ 2 Bulan Bersama ✦</div>
+    <p class="kicker" id="hello">untuk kamu</p>
+    <h2 class="title">Happy 2nd Month Anniversary.</h2>
+    <p class="sub">Terima kasih sudah hadir, menemani, dan membuat dua bulan ini terasa begitu hangat.</p>
+    <div class="hint"></div>
+  </section>
+
+  <section class="playlist-sec" id="playlist-sec" aria-labelledby="pl-heading" hidden>
+    <div class="playlist-card">
+      <p class="kicker small-kicker">lagu pilihan untuk menemani harimu</p>
+      <h2 class="pl-heading" id="pl-heading">Playlist Favorit Kamu</h2>
+      <p class="pl-note">Ketuk salah satu lagu di bawah untuk mengganti musik kapan saja.</p>
+      <div class="pl-now" id="pl-now">
+        <div class="pl-now-cover" id="pl-now-cover" aria-hidden="true">♪</div>
+        <div class="pl-now-info">
+          <span class="pl-now-state" id="pl-now-state">⏸ Dijeda</span>
+          <strong class="pl-now-title" id="pl-now-title">—</strong>
+          <span class="pl-now-artist" id="pl-now-artist"></span>
+        </div>
+        <div class="pl-now-btns">
+          <button type="button" id="pl-prev" class="icon-btn" aria-label="Lagu sebelumnya">⏮</button>
+          <button type="button" id="pl-play" class="icon-btn fill" aria-label="Putar lagu">▶</button>
+          <button type="button" id="pl-next" class="icon-btn" aria-label="Lagu berikutnya">⏭</button>
+        </div>
+      </div>
+      <div class="pl-grid" id="pl-grid"></div>
+    </div>
+  </section>
+
+  <div class="gallery" id="gallery"></div>
+
+  <div class="words">
+    <p class="w"><span>Dua bulan bersamamu terasa begitu indah dan berarti.</span><span>Dan aku ingin terus merayakan banyak bulan lagi bersamamu.</span></p>
+    <p class="w"><span>Bersamamu, dunia ku terasa lebih nyaman.</span><span>Kamu adalah tempat paling nyaman yang pernah kutemukan.</span></p>
+    <p class="w"><span>Senyummu mengubah hari yang berat menjadi ringan.</span><span>Aku jadi lebih nyaman jika dekat dengan dirimu.</span></p>
+    <p class="w"><span>Terima kasih sudah sabar, mengerti, dan tetap tinggal.</span><span>Aku sungguh bersyukur memilikimu.</span></p>
+    <p class="w"><span>Terima kasih sudah mau menuruti kemauan ku.</span><span>Aku sungguh berterimakasih kepada dirimu.</span></p>
+    <p class="w"><span>Maaf kan aku jika pernah menyakiti perasaan dan hati mu.</span><span>Tapi percayalah, bahwa aku tetap mencintai dirimu.</span></p>
+    <p class="w"><span>Maafkan sifat cemburuan ku, aku gampang cemburu.</span><span>Tetapi itu lah caraku untuk tetap mencintai dirimu.</span></p>
+    <p class="w"><span>Kamu cantik, bukan hanya di wajah, tapi di caramu peduli dan menyayangi ku.</span><span>Itulah yang paling kukagumi darimu.</span></p>
+    <p class="w"><span>Aku tidak meminta banyak. Cukup kita, tumbuh bersama dan saling menjaga.</span><span>Selamanya.</span></p>
+    <p class="w"><span>Hadiah nya nantii ya sayang. Aku lagi ga ada duid</span><span>Hehe :></span></p>
+  </div>
+
+  <section class="sec outro">
+    <div class="badge">selamat bulan ke-2, sayang</div>
+    <p class="kicker">dan satu hal lagi</p>
+    <h2 class="title">Aku sayang kamu.</h2>
+    <a class="cta" id="wa" href="#" target="_blank" rel="noopener">HUBUNGI AKU YAA SAYANGG</a>
+  </section>
+</main>
+
+<script src="/js/fx.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
